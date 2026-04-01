@@ -1,0 +1,35 @@
+# Environment
+.env                                  
+venv/                             
+    
+# Vector store (regenerated at runtime)       
+chroma_db/       
+
+# Logs         
+*.log        
+                                                                                              
+# Python                                                                                                
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Charts (generated at runtime, but keep GIF demo and architecture diagram)
+plots/*.png
+!plots/architecture.png
+
+# DB
+data/forecast_output.db
+
+# Data
+data/selected_model_lightgbm
+
+# Draft/build files
+draw_architecture.py

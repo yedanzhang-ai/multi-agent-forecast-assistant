@@ -1,0 +1,11 @@
+
+Business teams like Sales Operations team and Supply Chain team need demand forecasts for large numbers of time series with good accuracy. Bad accuracy can cause overforecasting and underforecasting expenses. The **challenge ** for getting forecasts with good performance for business is that the time series have different patterns and trends, and the training, tuning, and forecasting pipeline needs to scale efficiently across all of them.
+
+Specific challenges include:
+
+* **Scale:** The M5 dataset contains 3,049 products sold across 10 Walmart stores, producing 30,490 time series at the item-store level. Due to computational constraints on consumer-grade hardware, the full item-store level forecasting was not feasible when benchmarking 9 model architectures including 6 deep learning models. Time series were aggregated to the product category level, producing 70 representative series that preserved key characteristics such as seasonality, trend, and intermittency while making the benchmarking experiment tractable. 
+* **Heterogeneity:** Time series in the portfolio have very different characteristics — some have strong weekly and annual seasonality, some are intermittent with many zero-demand weeks, and some show sudden trend shifts due to product launches or discontinuations. A single model architecture must handle this variety or the system needs a routing strategy.
+* **Covariates:** The forecasting system needs to incorporate historical covariates (past promotions, past pricing) and future known covariates (planned promotions, holidays, price changes). Models that cannot accept future known inputs are at a disadvantage.
+* **Forecast horizon:** A four-week ahead forecast is required, not just a one-step-ahead prediction. Models must maintain accuracy across the full horizon, not just the first week.
+* **Business cost of errors:** Overforecasting leads to excess inventory and write-offs. Underforecasting leads to stockouts and lost revenue. The cost of these errors is asymmetric — stockouts during peak promotional periods are especially damaging.
+* **Interpretability:** Business stakeholders in Sales Operations and Finance need to understand why forecasts changed week over week. A black-box model that cannot explain its outputs makes it difficult to build organizational trust and identify when the model is behaving unexpectedly.

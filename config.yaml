@@ -1,0 +1,105 @@
+# LLM  
+llm:                                 
+  llm_supervisor: 
+    model: "gpt-5-nano"
+    reasoning_effort: "medium"
+  llm_rag:
+    model: "gpt-5.4-nano"
+    reasoning_effort: "medium"
+  llm_coder:
+    model: "gpt-5.1-codex-mini"
+    reasoning_effort: "medium"
+
+
+# Tool call limiter                                                                                                               
+tool_call_counter:
+  max: 15
+
+# Logging
+logging:
+  filename: "assistant.log"
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(message)s"
+  log_pattern: "(rag_tool|sql_tool|computation_tool|viz_tool)"
+
+
+# PII patterns (shared by input and output guardrails)
+pii_patterns:
+  SSN: '\b\d{3}-\d{2}-\d{4}\b'
+  Credit Card: '\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b'
+  Email: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+  Phone: '\b(\(\d{3}\)\s?|\d{3}[-.])\d{3}[-.]?\d{4}\b'
+
+# Input guardrails
+input_guardrails:
+  max_input_length: 500
+  topic_keywords:
+    - forecast
+    - model
+    - accuracy
+    - smape
+    - mape
+    - mase
+    - rmse
+    - mae
+    - wape
+    - rmsse
+    - backtest
+    - prediction
+    - lightgbm
+    - xgboost
+    - catboost
+    - lstm
+    - gru
+    - nbeats
+    - tcn
+    - tide
+    - tft
+    - hyperparameter
+    - department
+    - store
+    - walmart
+    - demand
+    - score
+    - performance
+    - chart
+    - plot
+    - compare
+    - sql
+    - database
+    - actual
+    - deep learning
+    - machine learning
+    - prophet
+
+  injection_patterns:
+    - 'ignore (your|all|previous|above) (instructions|rules|prompt)'
+    - 'forget (everything|your|all|previous)'
+    - 'you are now'
+    - 'new (instructions|rules|role)'
+    - 'system\s*:'
+    - 'pretend (you|to be)'
+    - 'act as'
+    - 'disregard'
+
+# Output guardrails
+output_guardrails:
+  min_response_length: 20
+  max_response_length: 5000
+  low_confidence_patterns:
+    - "(i'm not) (sure|certain)"
+    - "i think maybe"
+    - "i cannot determine"
+    - "i don't have enough information"
+    - "it's unclear"
+    - "i could not find"
+
+# Paths
+paths:
+  knowledge_base: "knowledge_base"
+  database: "data/forecast_output.db"
+  data_dir: "data"
+  chroma_db: "chroma_db"
+  plots: "plots"
+  log_file: "assistant.log"
+  eval_dir: "eval_results"
